@@ -22,10 +22,12 @@ export const pairingCode = () => {
   const c = config();
   return 'PW1.' + btoa(JSON.stringify({ u: c.url, k: c.key, h: c.household }));
 };
+// Sync only ever talks to a Supabase project over HTTPS (the page's security policy allows nothing else).
+export const isSupabaseUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && /^[a-z0-9-]+\.supabase\.co$/i.test(x.hostname) && !x.username && !x.password; } catch { return false; } };
 export function parsePairing(code) {
   try {
     const o = JSON.parse(atob(code.trim().replace(/^PW1\./, '')));
-    if (o.u && o.k && o.h) return { url: o.u, key: o.k, household: o.h };
+    if (o.u && o.k && o.h && isSupabaseUrl(o.u)) return { url: o.u, key: o.k, household: o.h };
   } catch {}
   return null;
 }

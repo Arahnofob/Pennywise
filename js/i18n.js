@@ -107,6 +107,7 @@ const UK = {
   'Day must be between 1 and 31.': 'День має бути від 1 до 31.', 'Recurring payment saved.': 'Регулярний платіж збережено.',
   'Give it a name.': 'Введіть назву.', 'That category already exists.': 'Така категорія вже існує.', 'Enter a target amount.': 'Введіть цільову суму.',
   'Imported transactions: {0}.': 'Імпортовано операцій: {0}.', 'That pairing code is not valid.': 'Цей код недійсний.',
+  'Use your Supabase project address, starting with https:// and ending in .supabase.co.': 'Вкажіть адресу свого проєкту Supabase: вона починається з https:// і закінчується на .supabase.co.',
   'Enter the project URL and key.': 'Введіть URL проєкту і ключ.', 'Could not connect: {0}': 'Не вдалося підключитися: {0}', 'Sync is on.': 'Синхронізацію ввімкнено.',
   'Add a category first (More → Categories).': 'Спершу додайте категорію («Ще → Категорії»).',
   'In use by {0} entries, so it cannot be deleted.': 'Використовується в {0} записах, тому видалити не можна.',

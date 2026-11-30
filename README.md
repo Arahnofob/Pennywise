@@ -41,6 +41,12 @@ Good to know:
 - Supabase pauses free projects after about a week with no activity. Using the app keeps it awake; if it does get paused, press **Restore** in the Supabase dashboard. Nothing is lost, because each phone holds a full copy.
 - **More → Save a backup** now and then is still a good habit.
 
+## Security
+
+- The app is served only over HTTPS and loads no code from other sites. A content security policy in `index.html` lets only this site's scripts run and only allows connections to this site and `*.supabase.co`.
+- Sync accepts only `https://….supabase.co` addresses. The database table is closed to direct access; the two sync functions require the household code, a 144-bit random secret contained in the pairing code.
+- Data is not end-to-end encrypted: it is readable on each phone and in your Supabase project. Protect your GitHub and Supabase accounts with two-factor login, keep the pairing code private, and use an iPhone passcode.
+
 ## Development
 
 No build step and no dependencies: plain HTML, CSS and JavaScript modules.

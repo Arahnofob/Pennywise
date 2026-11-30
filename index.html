@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Content security policy: only this site's own scripts may run, and the app may only talk to
+     this site and Supabase over HTTPS. A second line of defence against injected content. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Pennywise</title>
 <meta name="description" content="A private money tracker for two.">
 <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">

@@ -656,7 +656,10 @@ const SUBMIT = {
       const ref = url.match(/supabase\.com\/dashboard\/project\/([a-z0-9]+)/i);
       if (ref) url = `https://${ref[1]}.supabase.co`;
       else if (/^[a-z0-9]{20}$/i.test(url)) url = `https://${url}.supabase.co`;
-      if (!/^https?:\/\/.+/.test(url) || !key) return toast(t('Enter the project URL and key.'));
+      if (!url || !key) return toast(t('Enter the project URL and key.'));
+      if (/^[a-z0-9-]+\.supabase\.co$/i.test(url)) url = 'https://' + url;
+      if (!sync.isSupabaseUrl(url)) return toast(t('Use your Supabase project address, starting with https:// and ending in .supabase.co.'));
+      url = new URL(url).origin;
       cfg = { url, key, household: sync.newHousehold() };
     }
     d.busy = true; renderSheet();
